@@ -18,6 +18,19 @@ function vigiarProcessoPai(aoSumir) {
   timer.unref();
 }
 
+/** Ao reiniciar a tarefa, o agente anterior pode levar alguns segundos para liberar a porta. */
+async function iniciarPonteAguardandoPorta(ponte, logger, tentativas = 10, intervaloMs = 2000) {
+  for (let i = 1; ; i++) {
+    try {
+      return await ponte.iniciar();
+    } catch (erro) {
+      if (erro.code !== 'EADDRINUSE' || i >= tentativas) throw erro;
+      if (i === 1) logger.aviso('Porta em uso; aguardando o agente anterior encerrar...');
+      await new Promise((r) => setTimeout(r, intervaloMs));
+    }
+  }
+}
+
 async function principal() {
   process.stderr.on('error', () => {});
   const config = lerConfig();
@@ -33,7 +46,7 @@ async function principal() {
   const executor = criarExecutor({ ponte, claude, logger });
   ponte.definirExecutorComandos(executor.executar);
   try {
-    await ponte.iniciar();
+    await iniciarPonteAguardandoPorta(ponte, logger);
   } catch (erro) {
     const motivo = erro.code === 'EADDRINUSE' ? `porta ${config.porta} já em uso (outro agente rodando?)` : erro.message;
     logger.erro(`Ponte não iniciada: ${motivo}`);

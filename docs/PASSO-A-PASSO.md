@@ -65,7 +65,7 @@ O Firebase é a "caixa de correio" entre a Alexa (na nuvem da Amazon) e o seu PC
 1. No menu à esquerda: **Criação** (Build) → **Realtime Database** → **Criar banco de dados**.
 2. Local: **Estados Unidos (us-central1)** → **Próxima**.
 3. Regras de segurança: **Iniciar no modo bloqueado** → **Ativar**.
-4. No topo da aba **Dados** aparece a URL do banco, algo como `https://alexa-pc-xxxxx-default-rtdb.firebaseio.com`. **Copie essa URL.**
+4. No topo da aba **Dados**, logo acima da árvore de dados (ao lado de um ícone de link), aparece a URL do banco, algo como `https://alexa-pc-xxxxx-default-rtdb.firebaseio.com`. **Copie essa URL**, não o endereço da barra do navegador. (Se colar o link do console, o agente converte sozinho, mas a skill precisa da URL certa.)
 5. Aba **Regras**: confirme que está assim (é o conteúdo de `firebase/database.rules.json`) e clique **Publicar** se mudou algo:
    ```json
    { "rules": { ".read": false, ".write": false } }

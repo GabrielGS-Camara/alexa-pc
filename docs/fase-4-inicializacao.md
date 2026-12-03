@@ -24,7 +24,7 @@ npm run remover-tarefa
 
 ## Parar e reiniciar
 
-`Stop-ScheduledTask AlexaPC-Agente` encerra só o `conhost`. O agente percebe em até 3 s que o processo pai sumiu e se encerra sozinho, liberando a porta. Depois de um `Start-ScheduledTask`, a extensão leva até ~30 s para reconectar.
+`Stop-ScheduledTask AlexaPC-Agente` encerra só o `conhost`. O agente percebe em até 3 s que o processo pai sumiu e se encerra sozinho, liberando a porta. Se o novo agente subir antes disso, ele espera a porta liberar (até ~20 s). Depois de um `Start-ScheduledTask`, a extensão leva até ~30 s para reconectar.
 
 ## Logs
 
