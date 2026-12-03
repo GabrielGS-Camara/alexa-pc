@@ -3,7 +3,7 @@ const config = require('./config');
 const { montarComando } = require('./comandos');
 const { enviarComando, aguardarResultado } = require('./fila');
 
-const AJUDA = 'Você pode dizer, por exemplo: avançar dois minutos, pausar, aumentar o volume, pular abertura, próximo episódio ou tela cheia. Também pode pedir qualquer coisa sobre o vídeo, como: volta pro começo do episódio.';
+const AJUDA = 'Você pode dizer, por exemplo: avançar dois minutos, pausar, aumentar o volume, pular abertura, próximo episódio. Também pode pedir qualquer coisa sobre o vídeo, como: volta pro começo do episódio.';
 const MAIS_ALGO = 'Mais alguma coisa?';
 
 function escaparSsml(texto) {
@@ -11,13 +11,19 @@ function escaparSsml(texto) {
 }
 
 function valoresDosSlots(envelope) {
-  const slots = envelope.request.intent?.slots || {};
+  const slots = (envelope.request.intent && envelope.request.intent.slots) || {};
   return Object.fromEntries(Object.entries(slots).map(([nome, slot]) => [nome, slot.value]));
+}
+
+/** Com a sessão aberta, "usar meu claude para X" chega inteiro no slot livre: fica só o X. */
+function removerInvocacao(frase) {
+  return String(frase).trim().replace(/^(?:(?:usa|usar|use|peça ao|pede ao|pedir ao)\s+)?meu claude\s+(?:para|pra)\s+(?:a\s+|o\s+)?/i, '').trim();
 }
 
 function responder(handlerInput, fala) {
   const builder = handlerInput.responseBuilder.speak(escaparSsml(fala));
-  const sessaoAberta = !handlerInput.requestEnvelope.session?.new;
+  const sessao = handlerInput.requestEnvelope.session;
+  const sessaoAberta = !(sessao && sessao.new);
   return sessaoAberta ? builder.reprompt(MAIS_ALGO).withShouldEndSession(false).getResponse() : builder.withShouldEndSession(true).getResponse();
 }
 
@@ -44,7 +50,7 @@ const ComandoFixoHandler = {
 const ComandoLivreHandler = {
   canHandle: (h) => Alexa.getRequestType(h.requestEnvelope) === 'IntentRequest' && Alexa.getIntentName(h.requestEnvelope) === 'ComandoLivreIntent',
   async handle(h) {
-    const texto = (valoresDosSlots(h.requestEnvelope).frase || '').trim();
+    const texto = removerInvocacao(valoresDosSlots(h.requestEnvelope).frase || '');
     if (!texto) return responder(h, 'Não entendi o pedido.');
     await enviarComando({ tipo: 'livre', texto });
     return responder(h, 'Ok, executando.');
@@ -93,4 +99,10 @@ const builder = Alexa.SkillBuilders.custom()
 
 if (config.SKILL_ID) builder.withSkillId(config.SKILL_ID);
 
-exports.handler = builder.lambda();
+const handlerAlexa = builder.lambda();
+
+/** A conexão do Firebase fica aberta entre invocações; sem isto a Lambda espera o event loop esvaziar e a Alexa recebe timeout. */
+exports.handler = (evento, contexto, callback) => {
+  if (contexto) contexto.callbackWaitsForEmptyEventLoop = false;
+  return handlerAlexa(evento, contexto, callback);
+};

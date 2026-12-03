@@ -5,6 +5,7 @@ logs/
 agent/runtime/
 agent/credenciais/
 skill/lambda/serviceAccount.json
+skill/lambda/credenciais.js
 skill/lambda/config.local.js
 *service-account*.json
 *-firebase-adminsdk-*.json

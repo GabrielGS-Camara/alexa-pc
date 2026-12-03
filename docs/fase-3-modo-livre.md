@@ -36,7 +36,7 @@ npm run enviar -- livre "abaixa o som e pausa"
 npm run enviar -- livre "vai para a metade do vídeo"
 ```
 
-Pela Alexa: "Alexa, usar Claude para voltar pro começo do episódio" → resposta imediata "Ok, executando"; o resultado fica em `/resultados/{id}` e no log.
+Pela Alexa: "Alexa, usar meu Claude para voltar pro começo do episódio" → resposta imediata "Ok, executando"; o resultado fica em `/resultados/{id}` e no log.
 
 Testar o servidor MCP isolado: `npm run mcp` (stdio). Testes automatizados cobrem a lista de ferramentas, chamadas, erro → `isError`, argumentos do `claude`, stdin, timeout e binário ausente.
 

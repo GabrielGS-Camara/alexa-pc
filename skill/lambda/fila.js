@@ -3,12 +3,22 @@ const config = require('./config');
 
 let db = null;
 
+/** Lê a chave de credenciais.js (base64) e, se ele não existir, de serviceAccount.json. */
+function lerCredenciais() {
+  try {
+    return JSON.parse(Buffer.from(require('./credenciais'), 'base64').toString('utf8'));
+  } catch (erro) {
+    if (erro.code !== 'MODULE_NOT_FOUND') throw erro;
+  }
+  return require(config.ARQUIVO_CREDENCIAIS);
+}
+
 function banco() {
   if (db) return db;
   const app = admin.apps.length
     ? admin.app()
     : admin.initializeApp({
-        credential: admin.credential.cert(require(config.ARQUIVO_CREDENCIAIS)),
+        credential: admin.credential.cert(lerCredenciais()),
         databaseURL: config.FIREBASE_DATABASE_URL,
       });
   db = app.database();

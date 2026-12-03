@@ -16,8 +16,8 @@ Serviços: YouTube, Prime Video, Netflix, HBO Max (Max) e Disney+.
 
 - Motor do modo livre: **Claude Code headless** (`claude -p`, usa o plano do usuário)
 - Nome de invocação da skill: **"claude"**
-  - Frase de ativação principal: **"Alexa, usar Claude para {comando}"** (padrão de invocação com frase de lançamento, dispensa rotinas).
-  - Alternativas equivalentes: "Alexa, peça ao Claude para {comando}", ou "Alexa, abrir Claude" e falar os comandos na sessão aberta.
+  - Frase de ativação principal: **"Alexa, usar meu Claude para {comando}"** (padrão de invocação com frase de lançamento, dispensa rotinas).
+  - Alternativas equivalentes: "Alexa, peça ao meu Claude para {comando}", ou "Alexa, abrir meu Claude" e falar os comandos na sessão aberta.
   - Descartado: "Alexa, Claude {comando}" (não é padrão de invocação de skill; exigiria uma rotina por frase).
   - Nome de uma palavra que é marca de terceiros só é barrado na certificação; como a skill fica em modo desenvolvimento (não publicada), funciona na conta do usuário.
   - Validar no simulador e no Echo se a Alexa em pt-BR reconhece "Claude"; se errar com frequência, testar variações de pronúncia antes de trocar o nome.
@@ -93,7 +93,7 @@ Comando livre: a skill responde imediatamente "Ok, executando" (limite de 8s da 
 - Criar conta Amazon Developer; criar skill Alexa-hosted pt-BR e colar o código de `skill/`.
 - Instalar a extensão em `brave://extensions` (modo desenvolvedor → carregar sem compactação).
 - Fazer login no Claude Code.
-- Validar no simulador e no Echo a frase "Alexa, usar Claude para {comando}".
+- Validar no simulador e no Echo a frase "Alexa, usar meu Claude para {comando}".
 
 ## Regras de trabalho
 - Planejar e pedir aprovação antes de cada implementação.

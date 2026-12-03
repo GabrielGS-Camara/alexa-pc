@@ -10,6 +10,10 @@ function duracaoEmSegundos(iso) {
   return total > 0 ? Math.round(total) : null;
 }
 
+function padrao(valor, alternativa) {
+  return valor === null || valor === undefined ? alternativa : valor;
+}
+
 function numero(valor) {
   const n = Number(valor);
   return valor !== undefined && valor !== null && valor !== '' && Number.isFinite(n) ? n : null;
@@ -18,17 +22,17 @@ function numero(valor) {
 /** Mapeia intents fixos para comandos do agente: { tipo, args, confirmacao }. */
 const INTENTS = {
   AvancarIntent: (s) => {
-    const segundos = duracaoEmSegundos(s.duracao) ?? PASSO_SEEK_PADRAO;
+    const segundos = padrao(duracaoEmSegundos(s.duracao), PASSO_SEEK_PADRAO);
     return { tipo: 'seek', args: { segundos }, confirmacao: 'Avançado.' };
   },
   VoltarIntent: (s) => {
-    const segundos = duracaoEmSegundos(s.duracao) ?? PASSO_SEEK_PADRAO;
+    const segundos = padrao(duracaoEmSegundos(s.duracao), PASSO_SEEK_PADRAO);
     return { tipo: 'seek', args: { segundos: -segundos }, confirmacao: 'Voltado.' };
   },
   PausarIntent: () => ({ tipo: 'play_pause', args: { estado: 'pause' }, confirmacao: 'Pausado.' }),
   ContinuarIntent: () => ({ tipo: 'play_pause', args: { estado: 'play' }, confirmacao: 'Continuando.' }),
-  AumentarVolumeIntent: (s) => ({ tipo: 'volume', args: { delta: Math.min(100, Math.abs(numero(s.quantidade) ?? PASSO_VOLUME_PADRAO)) }, confirmacao: 'Volume aumentado.' }),
-  DiminuirVolumeIntent: (s) => ({ tipo: 'volume', args: { delta: -Math.min(100, Math.abs(numero(s.quantidade) ?? PASSO_VOLUME_PADRAO)) }, confirmacao: 'Volume diminuído.' }),
+  AumentarVolumeIntent: (s) => ({ tipo: 'volume', args: { delta: Math.min(100, Math.abs(padrao(numero(s.quantidade), PASSO_VOLUME_PADRAO))) }, confirmacao: 'Volume aumentado.' }),
+  DiminuirVolumeIntent: (s) => ({ tipo: 'volume', args: { delta: -Math.min(100, Math.abs(padrao(numero(s.quantidade), PASSO_VOLUME_PADRAO))) }, confirmacao: 'Volume diminuído.' }),
   DefinirVolumeIntent: (s) => {
     const nivel = numero(s.nivel);
     if (nivel === null) return { erro: 'Não entendi o nível do volume.' };

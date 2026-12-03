@@ -17,7 +17,7 @@ require.cache[path.resolve(__dirname, '../fila.js')] = {
 const config = require('../config');
 config.SKILL_ID = 'amzn1.ask.skill.teste';
 const { handler: lambda } = require('../index');
-const handler = (evento) => new Promise((ok, falha) => lambda(evento, {}, (erro, r) => (erro ? falha(erro) : ok(r))));
+const handler = (evento, contexto = {}) => new Promise((ok, falha) => lambda(evento, contexto, (erro, r) => (erro ? falha(erro) : ok(r))));
 
 function envelope(request, nova = true) {
   return {
@@ -79,6 +79,18 @@ test('comando livre responde na hora e envia texto', async () => {
   const r = await handler(envelope(intent('ComandoLivreIntent', { frase: 'volta pro começo do episódio' })), {});
   assert.deepEqual(enviados, [{ tipo: 'livre', texto: 'volta pro começo do episódio' }]);
   assert.match(fala(r), /executando/);
+});
+
+test('comando livre na sessão aberta descarta a frase de invocação', async () => {
+  await handler(envelope(intent('ComandoLivreIntent', { frase: 'usar meu claude para a despausar' }), false), {});
+  await handler(envelope(intent('ComandoLivreIntent', { frase: 'meu claude pra volta pro começo' }), false), {});
+  assert.deepEqual(enviados.map((c) => c.texto), ['despausar', 'volta pro começo']);
+});
+
+test('lambda não espera a conexão do Firebase fechar', async () => {
+  const contexto = {};
+  await handler(envelope(intent('PausarIntent')), contexto);
+  assert.equal(contexto.callbackWaitsForEmptyEventLoop, false);
 });
 
 test('sessão aberta mantém a conversa', async () => {

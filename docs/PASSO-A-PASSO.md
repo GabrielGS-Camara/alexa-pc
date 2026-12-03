@@ -105,7 +105,7 @@ O Firebase é a "caixa de correio" entre a Alexa (na nuvem da Amazon) e o seu PC
 1. Aba **Build** → menu esquerdo **Interaction Model** → **JSON Editor**.
 2. Apague tudo e cole o conteúdo de `skill\skill-package\interactionModels\custom\pt-BR.json`.
 3. **Save** → **Build skill**. Espere "Build Successful" (1–2 min).
-4. Confira em **Invocations → Skill Invocation Name** que está `claude`.
+4. Confira em **Invocations → Skill Invocation Name** que está `meu claude` (a Amazon exige pelo menos 2 palavras).
 
 ### 4.3 Código
 1. Aba **Code**. À esquerda há a pasta `lambda` com `index.js`, `package.json` e `util.js`.
@@ -115,7 +115,7 @@ O Firebase é a "caixa de correio" entre a Alexa (na nuvem da Amazon) e o seu PC
    - `lambda/comandos.js`
    - `lambda/fila.js`
    - `lambda/config.js`
-   - `lambda/serviceAccount.json` (o JSON da chave da Parte 3.3)
+   - `lambda/credenciais.js`: a chave da Parte 3.3 em base64. Gere com `node C:\Users\Gabriel\Documents\alexa-pc\skill\scripts\gerar-credenciais.js` e cole o conteúdo de `skill\lambda\credenciais.js`. Não envie o `serviceAccount.json` para o editor: com a chave em texto puro, o **Deploy** pode falhar devolvendo uma página HTML de login.
 5. Pegue o **Skill ID**: na lista de skills (developer console → *Alexa Skills*), clique em **Copy Skill ID** abaixo do nome (começa com `amzn1.ask.skill.`).
 6. Em `lambda/config.js`, preencha:
    ```js
@@ -126,8 +126,8 @@ O Firebase é a "caixa de correio" entre a Alexa (na nuvem da Amazon) e o seu PC
 
 ### 4.4 Ativar testes
 1. Aba **Test** → no seletor no topo, troque **Off** para **Development**.
-2. Digite no simulador: `abrir claude` → deve responder "Claude aqui...".
-3. Com um vídeo aberto no Brave, digite: `usar claude para pausar`.
+2. Digite no simulador: `abrir meu claude` → deve responder "Claude aqui...".
+3. Com um vídeo aberto no Brave, digite: `usar meu claude para pausar`.
 
 ---
 
@@ -135,13 +135,13 @@ O Firebase é a "caixa de correio" entre a Alexa (na nuvem da Amazon) e o seu PC
 
 Com o Brave aberto num vídeo, fale para o Echo:
 
-- "Alexa, usar Claude para pausar"
-- "Alexa, usar Claude para avançar dois minutos"
-- "Alexa, usar Claude para pular abertura"
-- "Alexa, usar Claude para volta pro começo do episódio" (modo livre)
-- "Alexa, abrir Claude" → "aumentar o volume" → "tela cheia" → "parar"
+- "Alexa, usar meu Claude para pausar"
+- "Alexa, usar meu Claude para avançar dois minutos"
+- "Alexa, usar meu Claude para pular abertura"
+- "Alexa, usar meu Claude para volta pro começo do episódio" (modo livre)
+- "Alexa, abrir meu Claude" → "aumentar o volume" → "tela cheia" → "parar"
 
-Se a Alexa não reconhecer "usar Claude para", teste "Alexa, peça ao Claude para …".
+Se a Alexa não reconhecer "usar meu Claude para", teste "Alexa, peça ao meu Claude para …".
 
 ---
 
@@ -155,6 +155,7 @@ Se a Alexa não reconhecer "usar Claude para", teste "Alexa, peça ao Claude par
 | Pular / próximo não funciona num serviço | Ajustar seletores em `extension/adapters/seletores.js` |
 | Modo livre: erro de autenticação | Refazer a Parte 2 (novo token) |
 | Alexa diz que a skill não está configurada | Preencher `SKILL_ID` em `lambda/config.js` e fazer Deploy |
+| Deploy mostra uma página HTML (`<!DOCTYPE html>...`) | É falha de build, não de login. Confira se o `package.json` é o da pasta `skill\lambda` (firebase-admin 11, compatível com o Node 16 da Amazon) |
 | Alexa: "problema com a resposta da skill" | Code → *CloudWatch Logs*; geralmente `serviceAccount.json` ausente ou URL errada |
 
 Gerenciar o agente: `Start-ScheduledTask AlexaPC-Agente`, `Stop-ScheduledTask AlexaPC-Agente`; remover a inicialização: `cd agent; npm run remover-tarefa`.

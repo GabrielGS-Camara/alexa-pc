@@ -1,6 +1,6 @@
 # Alexa PC: visão geral
 
-Controle por voz dos vídeos tocando no Brave: **"Alexa, usar Claude para {comando}"**.
+Controle por voz dos vídeos tocando no Brave: **"Alexa, usar meu Claude para {comando}"**.
 
 ```
 Fala → Skill Alexa (skill/) → Firebase RTDB /comandos/{id}
@@ -28,7 +28,7 @@ Comece por **[PASSO-A-PASSO.md](PASSO-A-PASSO.md)** (tudo o que precisa ser feit
 
 ## Frases
 
-| Fala (após "Alexa, usar Claude para") | Ação |
+| Fala (após "Alexa, usar meu Claude para") | Ação |
 |---|---|
 | avançar / voltar [duração] ("dois minutos", "trinta segundos"; padrão 10 s) | `seek` relativo |
 | pausar / continuar | `play_pause` |
@@ -39,7 +39,7 @@ Comece por **[PASSO-A-PASSO.md](PASSO-A-PASSO.md)** (tudo o que precisa ser feit
 | tela cheia · sair da tela cheia | `tela_cheia` |
 | qualquer outra frase ("volta pro começo do episódio") | modo livre (Claude) |
 
-Também funciona: "Alexa, peça ao Claude para …" e "Alexa, abrir Claude" (sessão aberta: vários comandos seguidos; "parar" encerra).
+Também funciona: "Alexa, peça ao meu Claude para …" e "Alexa, abrir meu Claude" (sessão aberta: vários comandos seguidos; "parar" encerra).
 
 ## Segurança
 

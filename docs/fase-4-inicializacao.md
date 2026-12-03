@@ -34,4 +34,4 @@ npm run remover-tarefa
 
 - [ ] Brave abre com a extensão conectada (opções → "Conectado ao agente").
 - [ ] Após reiniciar o PC, `npm run enviar -- saude` responde sem abrir terminal antes.
-- [ ] "Alexa, usar Claude para pausar" funciona com o PC recém-ligado.
+- [ ] "Alexa, usar meu Claude para pausar" funciona com o PC recém-ligado.
