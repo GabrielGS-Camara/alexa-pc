@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Alexa PC - Opções</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Alexa PC</h1>
+    <p class="sub">Conexão com o agente local (rode <code>npm run configurar</code> na pasta <code>agent</code> para ver porta e token).</p>
+
+    <section>
+      <h2>Conexão</h2>
+      <form id="form">
+        <label>Porta <input id="porta" type="number" min="1" max="65535" required></label>
+        <label>Token <input id="token" type="password" autocomplete="off" spellcheck="false" required></label>
+        <div class="botoes">
+          <button type="submit">Salvar</button>
+          <button type="button" id="reconectar">Reconectar</button>
+        </div>
+      </form>
+      <p id="estado" class="estado">...</p>
+    </section>
+
+    <section>
+      <h2>Abas com vídeo</h2>
+      <div class="botoes">
+        <button type="button" id="atualizar">Atualizar</button>
+      </div>
+      <ul id="abas"></ul>
+    </section>
+
+    <section>
+      <h2>Teste rápido</h2>
+      <div class="botoes" id="testes">
+        <button type="button" data-acao="seek" data-args='{"segundos":-10}'>-10 s</button>
+        <button type="button" data-acao="play_pause" data-args='{}'>Play/Pause</button>
+        <button type="button" data-acao="seek" data-args='{"segundos":10}'>+10 s</button>
+        <button type="button" data-acao="volume" data-args='{"delta":-10}'>Vol -</button>
+        <button type="button" data-acao="volume" data-args='{"delta":10}'>Vol +</button>
+        <button type="button" data-acao="mudo" data-args='{}'>Mudo</button>
+        <button type="button" data-acao="pular_abertura" data-args='{}'>Pular</button>
+        <button type="button" data-acao="proximo_episodio" data-args='{}'>Próximo</button>
+        <button type="button" data-acao="tela_cheia" data-args='{}'>Tela cheia</button>
+      </div>
+      <p id="resultado" class="estado"></p>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

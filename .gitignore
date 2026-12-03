@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.log
+logs/
+agent/runtime/
+agent/credenciais/
+skill/lambda/serviceAccount.json
+skill/lambda/config.local.js
+*service-account*.json
+*-firebase-adminsdk-*.json
+skill/*.zip

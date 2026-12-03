@@ -1,0 +1,25 @@
+{
+  "name": "alexa-pc-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agente local: recebe comandos da Alexa via Firebase e controla vídeos no Brave pela extensão",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "configurar": "node scripts/configurar.js",
+    "enviar": "node scripts/enviar.js",
+    "mcp": "node src/mcp/servidor-mcp.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "instalar-tarefa": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/instalar-tarefa.ps1",
+    "remover-tarefa": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/remover-tarefa.ps1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "firebase-admin": "^14.5.1",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "claude",
+      "intents": [
+        { "name": "AMAZON.CancelIntent", "samples": [] },
+        { "name": "AMAZON.HelpIntent", "samples": [] },
+        { "name": "AMAZON.StopIntent", "samples": [] },
+        { "name": "AMAZON.NavigateHomeIntent", "samples": [] },
+        { "name": "AMAZON.FallbackIntent", "samples": [] },
+        {
+          "name": "AvancarIntent",
+          "slots": [{ "name": "duracao", "type": "AMAZON.DURATION" }],
+          "samples": [
+            "avançar",
+            "avança",
+            "adiantar",
+            "adianta",
+            "avançar {duracao}",
+            "avança {duracao}",
+            "adiantar {duracao}",
+            "adianta {duracao}",
+            "pular {duracao}",
+            "pula {duracao}",
+            "ir {duracao} para frente",
+            "vai {duracao} para frente",
+            "avançar o vídeo",
+            "avançar o vídeo {duracao}",
+            "avançar mais {duracao}"
+          ]
+        },
+        {
+          "name": "VoltarIntent",
+          "slots": [{ "name": "duracao", "type": "AMAZON.DURATION" }],
+          "samples": [
+            "voltar",
+            "volta",
+            "retroceder",
+            "voltar {duracao}",
+            "volta {duracao}",
+            "retroceder {duracao}",
+            "retrocede {duracao}",
+            "voltar o vídeo",
+            "voltar o vídeo {duracao}",
+            "ir {duracao} para trás",
+            "vai {duracao} para trás",
+            "voltar mais {duracao}"
+          ]
+        },
+        {
+          "name": "PausarIntent",
+          "samples": [
+            "pausar",
+            "pausa",
+            "pause",
+            "pausar o vídeo",
+            "pausa o vídeo",
+            "parar o vídeo",
+            "para o vídeo",
+            "dar pausa",
+            "dá uma pausa"
+          ]
+        },
+        {
+          "name": "ContinuarIntent",
+          "samples": [
+            "continuar",
+            "continua",
+            "play",
+            "dar play",
+            "dá play",
+            "despausar",
+            "retomar",
+            "continuar o vídeo",
+            "voltar a tocar",
+            "tocar o vídeo"
+          ]
+        },
+        {
+          "name": "AumentarVolumeIntent",
+          "slots": [{ "name": "quantidade", "type": "AMAZON.NUMBER" }],
+          "samples": [
+            "aumentar volume",
+            "aumentar o volume",
+            "aumenta o volume",
+            "aumentar o som",
+            "aumenta o som",
+            "mais alto",
+            "subir o volume",
+            "sobe o volume",
+            "aumentar o volume em {quantidade}",
+            "aumentar o volume em {quantidade} por cento"
+          ]
+        },
+        {
+          "name": "DiminuirVolumeIntent",
+          "slots": [{ "name": "quantidade", "type": "AMAZON.NUMBER" }],
+          "samples": [
+            "diminuir volume",
+            "diminuir o volume",
+            "diminui o volume",
+            "abaixar o volume",
+            "abaixa o volume",
+            "abaixar o som",
+            "abaixa o som",
+            "mais baixo",
+            "baixar o volume",
+            "diminuir o volume em {quantidade}",
+            "diminuir o volume em {quantidade} por cento"
+          ]
+        },
+        {
+          "name": "DefinirVolumeIntent",
+          "slots": [{ "name": "nivel", "type": "AMAZON.NUMBER" }],
+          "samples": [
+            "volume {nivel}",
+            "volume em {nivel}",
+            "volume {nivel} por cento",
+            "volume em {nivel} por cento",
+            "colocar o volume em {nivel}",
+            "coloca o volume em {nivel}",
+            "deixar o volume em {nivel}",
+            "deixa o volume em {nivel}"
+          ]
+        },
+        {
+          "name": "MudoIntent",
+          "samples": [
+            "mudo",
+            "mutar",
+            "silenciar",
+            "silêncio",
+            "tirar o som",
+            "tira o som",
+            "desligar o som",
+            "desliga o som"
+          ]
+        },
+        {
+          "name": "TirarMudoIntent",
+          "samples": [
+            "tirar o mudo",
+            "tira o mudo",
+            "desmutar",
+            "ligar o som",
+            "liga o som",
+            "voltar o som",
+            "volta o som"
+          ]
+        },
+        {
+          "name": "ProximoEpisodioIntent",
+          "samples": [
+            "próximo episódio",
+            "próximo",
+            "próximo vídeo",
+            "ir para o próximo episódio",
+            "vai para o próximo episódio",
+            "pular para o próximo episódio",
+            "passar para o próximo episódio",
+            "passa para o próximo"
+          ]
+        },
+        {
+          "name": "PularAberturaIntent",
+          "samples": [
+            "pular abertura",
+            "pular a abertura",
+            "pula a abertura",
+            "pular resumo",
+            "pular o resumo",
+            "pula o resumo",
+            "pular intro",
+            "pular introdução",
+            "pular anúncio",
+            "pular o anúncio",
+            "pula o anúncio",
+            "pular propaganda",
+            "pular créditos"
+          ]
+        },
+        {
+          "name": "TelaCheiaIntent",
+          "samples": [
+            "tela cheia",
+            "colocar em tela cheia",
+            "coloca em tela cheia",
+            "sair da tela cheia",
+            "sai da tela cheia",
+            "modo tela cheia",
+            "maximizar o vídeo"
+          ]
+        },
+        {
+          "name": "ComandoLivreIntent",
+          "slots": [{ "name": "frase", "type": "FRASE_LIVRE" }],
+          "samples": [
+            "{frase}",
+            "faça {frase}",
+            "faz {frase}",
+            "quero {frase}",
+            "eu quero {frase}",
+            "por favor {frase}"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "FRASE_LIVRE",
+          "values": [
+            { "name": { "value": "volta pro começo do episódio" } },
+            { "name": { "value": "abaixa o som e pausa" } },
+            { "name": { "value": "vai para os dez minutos" } },
+            { "name": { "value": "coloca na metade do filme" } },
+            { "name": { "value": "volta para o início" } },
+            { "name": { "value": "pula para o final" } },
+            { "name": { "value": "deixa o som baixinho" } },
+            { "name": { "value": "vai para a outra aba" } },
+            { "name": { "value": "pausa o vídeo da netflix" } },
+            { "name": { "value": "toca o vídeo do youtube" } },
+            { "name": { "value": "quanto falta para acabar" } },
+            { "name": { "value": "avança até um minuto antes do fim" } },
+            { "name": { "value": "volta trinta segundos e aumenta o volume" } },
+            { "name": { "value": "começa o episódio de novo" } },
+            { "name": { "value": "vai para uma hora e vinte minutos" } },
+            { "name": { "value": "coloca o volume no máximo" } },
+            { "name": { "value": "muda para o prime video" } },
+            { "name": { "value": "assiste o próximo e coloca em tela cheia" } },
+            { "name": { "value": "volta um pouquinho" } },
+            { "name": { "value": "avança um pouco mais" } }
+          ]
+        }
+      ]
+    }
+  }
+}

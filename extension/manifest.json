@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Alexa PC - Controle de vídeo",
+  "version": "0.1.0",
+  "description": "Recebe comandos do agente local (Alexa/Claude) e controla vídeos no YouTube, Netflix, Prime Video, HBO Max e Disney+.",
+  "minimum_chrome_version": "116",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "tabs", "scripting", "alarms", "debugger"],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://www.netflix.com/*",
+    "*://www.primevideo.com/*",
+    "*://www.amazon.com/*",
+    "*://www.amazon.com.br/*",
+    "*://play.max.com/*",
+    "*://play.hbomax.com/*",
+    "*://www.disneyplus.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://www.netflix.com/*",
+        "*://www.primevideo.com/*",
+        "*://www.amazon.com/*",
+        "*://www.amazon.com.br/*",
+        "*://play.max.com/*",
+        "*://play.hbomax.com/*",
+        "*://www.disneyplus.com/*"
+      ],
+      "js": ["content/ponte.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://www.netflix.com/*",
+        "*://www.primevideo.com/*",
+        "*://www.amazon.com/*",
+        "*://www.amazon.com.br/*",
+        "*://play.max.com/*",
+        "*://play.hbomax.com/*",
+        "*://www.disneyplus.com/*"
+      ],
+      "js": [
+        "adapters/nucleo.js",
+        "adapters/seletores.js",
+        "adapters/generico.js",
+        "adapters/youtube.js",
+        "adapters/netflix.js",
+        "adapters/prime.js",
+        "adapters/max.js",
+        "adapters/disney.js",
+        "adapters/runtime.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "Alexa PC" },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true }
+}
