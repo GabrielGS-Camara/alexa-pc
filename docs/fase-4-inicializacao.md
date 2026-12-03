@@ -22,6 +22,10 @@ A tarefa roda como o próprio usuário (necessário para o login do Claude Code)
 npm run remover-tarefa
 ```
 
+## Parar e reiniciar
+
+`Stop-ScheduledTask AlexaPC-Agente` encerra só o `conhost`. O agente percebe em até 3 s que o processo pai sumiu e se encerra sozinho, liberando a porta. Depois de um `Start-ScheduledTask`, a extensão leva até ~30 s para reconectar.
+
 ## Logs
 
 `agent/logs/agente.log` (agente) e `agent/logs/mcp.log` (servidor MCP do modo livre).

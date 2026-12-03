@@ -21,7 +21,11 @@ export function criarLogger({ dir, arquivo = 'agente.log', nivel = 'info', conso
       .map((p) => (p instanceof Error ? p.stack || p.message : typeof p === 'string' ? p : JSON.stringify(p)))
       .join(' ');
     const linha = `${new Date().toISOString()} [${nomeNivel}] ${corpo}`;
-    if (usarConsole) process.stderr.write(`${linha}\n`);
+    if (usarConsole) {
+      try {
+        process.stderr.write(`${linha}\n`);
+      } catch {}
+    }
     if (destino) {
       rotacionar();
       try {

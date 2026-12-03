@@ -5,7 +5,21 @@ import { criarExecutor } from './comandos/executor.js';
 import { criarExecutorClaude } from './claude/executor-claude.js';
 import { iniciarOuvinteFirebase } from './firebase/ouvinte.js';
 
+/** Encerra o agente quando o processo pai (conhost da tarefa agendada ou terminal) some, para não ficar órfão segurando a porta. */
+function vigiarProcessoPai(aoSumir) {
+  const pai = process.ppid;
+  const timer = setInterval(() => {
+    try {
+      process.kill(pai, 0);
+    } catch (erro) {
+      if (erro.code === 'ESRCH') aoSumir();
+    }
+  }, 3000);
+  timer.unref();
+}
+
 async function principal() {
+  process.stderr.on('error', () => {});
   const config = lerConfig();
   const logger = criarLogger({ dir: config.dirLogs, nivel: config.logNivel });
 
@@ -18,7 +32,13 @@ async function principal() {
   const claude = criarExecutorClaude({ config, logger });
   const executor = criarExecutor({ ponte, claude, logger });
   ponte.definirExecutorComandos(executor.executar);
-  await ponte.iniciar();
+  try {
+    await ponte.iniciar();
+  } catch (erro) {
+    const motivo = erro.code === 'EADDRINUSE' ? `porta ${config.porta} já em uso (outro agente rodando?)` : erro.message;
+    logger.erro(`Ponte não iniciada: ${motivo}`);
+    process.exit(1);
+  }
 
   const lancador = claude.localizar();
   if (lancador) logger.info(`Claude Code: ${[lancador.comando, ...lancador.prefixo].join(' ')}`);
@@ -45,6 +65,7 @@ async function principal() {
     process.exit(0);
   }
   process.on('SIGINT', () => encerrar('SIGINT'));
+  vigiarProcessoPai(() => encerrar('processo pai encerrado'));
   process.on('SIGTERM', () => encerrar('SIGTERM'));
   process.on('unhandledRejection', (erro) => logger.erro('Promise rejeitada sem tratamento:', erro));
 }
